@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex 对话修复"
+  short_description: "排查旧对话断流、压缩、模型路由、历史输入和计费错误，保留原记录"
+  default_prompt: "使用 $codex-provider-repair 排查并修复指定的 Codex 原对话，先只读定位、备份，按实际报错分流，只有经我授权才发送测试消息。"
+
+policy:
+  allow_implicit_invocation: true
