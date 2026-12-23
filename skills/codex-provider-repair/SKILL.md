@@ -16,6 +16,7 @@ description: 排查和修复 Codex 原对话无法继续、恢复失败、压缩
 | 当前证据 | 下一步 |
 |---|---|
 | 新旧对话同时失败、401、provider 不匹配、模型无渠道、TLS、重连、403、502、503 | [连接、路由与费用](references/routing.md)。先处理服务问题，别动历史 |
+| `invalid_encrypted_content` 或 `account-bound history or file references` | [区分加密校验与账号绑定](references/cases.md#加密校验与账号绑定)。核对原账号、路由、当前分支和记录类型，不批量改写历史 |
 | 仅旧对话失败，ID 前缀、远端查找、密文、content、音频、分页错误 | [历史兼容与回退](references/repair-lessons.md)。只处理已证实的问题 |
 | 压缩中断、压缩仍用旧模型、长历史报参数错误、重发后复发 | [原生压缩](references/compaction.md)和[复发与验收](references/cases.md)。核实模型、有效窗口、分支和多模态兼容性 |
 | 只显示断流、参数错误或没有明确错误 | 对照最近一次成功与首次失败的输入类型、路由、请求阶段和计量。无法归因时先做可逆验证，禁止凭体量或占位消息删改历史 |
