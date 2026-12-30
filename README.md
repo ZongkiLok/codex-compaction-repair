@@ -74,6 +74,8 @@ Codex 会把较早的上下文整理成摘要，后续请求可以从摘要继�
 
 ## 加密内容校验失败或提示账号绑定
 
+遇到 `Upstream encrypted content error (details redacted)`，诊断脚本会标记为 `encrypted_redacted`。上游没有指出哪条记录失效。即使本地没有缺失密文，服务也可能拒绝续聊。若普通消息和原生压缩都报同一错误，先停止重试，检查最近有效摘要及后续轮次，保留原件。详见[上游隐藏错误详情](skills/codex-provider-repair/references/cases.md#上游隐藏错误详情)。
+
 | 最新报错 | 先核对什么 |
 |---|---|
 | `invalid_encrypted_content`、`encrypted content hydration failed` | 在当前分支定位服务点名的记录。全历史中缺失密文的条数不能用来确定故障项 |

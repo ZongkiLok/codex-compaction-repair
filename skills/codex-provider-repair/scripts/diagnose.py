@@ -53,6 +53,7 @@ def classify(error):
         ('billing', '预扣|余额不足|insufficient_quota|insufficient balance'),
         ('inline', 'persisted.item|user.supplied input item|rustponsesapi'),
         ('prefix', 'invalid_id_prefix|apiidparam'),
+        ('encrypted_redacted', r'upstream encrypted content error\s*\(details redacted\)'),
         ('reasoning', 'encrypted|decrypt'),
         ('route', '401|this chat uses|provider.*not found'),
         ('model', 'model_not_found|模型不可用|no available channel'),

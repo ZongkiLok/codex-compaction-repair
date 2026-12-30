@@ -25,6 +25,14 @@ class TestRepair(unittest.TestCase):
         self.raw += self.line('event_msg', type='task_complete', error={'message':'403 Forbidden 预扣费额度失败'})
         self.file.write_bytes(self.raw)
 
+    def test_redacted_upstream_error(self):
+        error = {'message': 'Upstream encrypted content error (details redacted) (request id: private)',
+                 'type': 'invalid_request_error'}
+        self.file.write_bytes(self.raw + self.line('event_msg', type='task_complete', error=error))
+        report = inspect_thread(self.root, self.tid)
+        self.assertEqual(report['last_completion'], 'encrypted_redacted')
+        self.assertNotIn('private', json.dumps(report))
+
     @staticmethod
     def line(kind, **p):
         return (json.dumps(dict(type=kind,payload=p))+'\n').encode()
